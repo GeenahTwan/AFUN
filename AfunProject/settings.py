@@ -45,7 +45,7 @@ INSTALLED_APPS = [
 ]
 
 
-# AUTH_USER_MODEL = 'accounts.User'
+AUTH_USER_MODEL = 'accounts.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -82,8 +82,12 @@ WSGI_APPLICATION = 'AfunProject.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'afun_db',
+        'USER': 'afun_user',
+        'PASSWORD': 'MyStrongPass2026',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
