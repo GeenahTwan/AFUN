@@ -28,6 +28,7 @@ class City(models.Model):
                 name="unique_city_per_country",
             )
         ]
+        verbose_name_plural = "Cities"
 
     def __str__(self):
         return self.name
@@ -75,6 +76,7 @@ class University(models.Model):
                 name = 'unique_university_per_city'
             )
         ]
+        verbose_name_plural = "Universities"
 
     def __str__(self):
         return self.name
