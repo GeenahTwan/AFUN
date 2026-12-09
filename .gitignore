@@ -222,3 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 media/
+node_modules/
+tailwindcss-linux-x64
+tailwindcss
+node_modules/
