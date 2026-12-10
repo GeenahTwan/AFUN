@@ -2,6 +2,7 @@ from django.views.generic import TemplateView
 
 from programs.models import Program
 from universities.models import Country, University
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 
 class HomeView(TemplateView):
@@ -23,3 +24,9 @@ class HomeView(TemplateView):
             active.select_related("city__country").order_by("name")[:6]
         )
         return context
+
+
+
+
+class AboutView(LoginRequiredMixin, TemplateView):
+    template_name = "pages/about.html"
