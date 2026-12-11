@@ -1,2 +1,7 @@
 @import "tailwindcss";
 @source "../..templates/**/*.html";
+
+.fav-btn { color: #64748b; transition: color 0.15s; }
+.fav-btn:hover { color: #ef4444; }
+.fav-btn[aria-pressed="true"] { color: #ef4444; }
+.fav-btn[aria-pressed="true"] svg { fill: currentColor; }

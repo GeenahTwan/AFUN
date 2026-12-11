@@ -10,6 +10,7 @@ urlpatterns = [
     path("__reload__/", include("django_browser_reload.urls")),
     path("", include("pages.urls")),
     path("", include("accounts.urls")),
+    path("universities/", include("universities.urls")),
 ]
 
 if settings.DEBUG:
