@@ -2,7 +2,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
 from .forms import EmailLoginForm
-from .views import SignUpView, ToggleFavoriteView
+from .views import SignUpView, ToggleFavoriteView, FavoritePanelView
 
 
 urlpatterns = [
@@ -22,6 +22,8 @@ urlpatterns = [
             ToggleFavoriteView.as_view(),
             name="favorite_toggle",
         ),
+
+    path("favorites/panel/", FavoritePanelView.as_view(), name="favorite_panel"),
 ]
 
 

@@ -1,0 +1,24 @@
+{% if nav_favorites %}
+<ul class="space-y-3">
+    {% for fav in nav_favorites %}
+    <li class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
+        {% if fav.university.cover_image %}
+        <img src="{{ fav.university.cover_image.url }}" alt="" class="h-14 w-14 rounded-xl object-cover" />
+        {% else %}
+        <div class="h-14 w-14 rounded-xl bg-slate-200"></div>
+        {% endif %}
+        <div class="min-w-0 flex-1">
+            <a href="{% url 'university_detail' fav.university.slug %}" class="block truncate text-sm font-semibold text-slate-900 hover:text-blue-600">{{ fav.university.name }}</a>
+            <p class="truncate text-xs text-slate-500">{{ fav.university.city.name }}, {{ fav.university.city.country.name }}</p>
+        </div>
+        <button type="button" data-favorite="{{ fav.university_id }}" aria-label="Retirer {{ fav.university.name }} des favoris" class="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-500">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-sm leading-6 text-slate-500">Vous n’avez pas encore de favoris. Cliquez sur le cœur d’une université pour l’ajouter ici.</p>
+{% endif %}

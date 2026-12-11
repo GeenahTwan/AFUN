@@ -1,5 +1,5 @@
 from django.contrib.auth import login
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render, get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
 
@@ -8,7 +8,6 @@ from .forms import SignUpForm
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import JsonResponse
-from django.shortcuts import get_object_or_404
 from django.views import View
 
 from universities.models import University
@@ -43,5 +42,9 @@ class ToggleFavoriteView(LoginRequiredMixin, View):
         if not created:
             favorite.delete()
         return JsonResponse(
-            {"saved": created, "count": request.user.favorites.count()}
+            {"saved": created, "count": request.user.favorites.filter(university__is_active=True).count()}
         )
+
+class FavoritePanelView(LoginRequiredMixin, View):
+    def get(self, request):
+        return render(request, "accounts/_favorites_panel.html")
