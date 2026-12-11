@@ -35,8 +35,6 @@ class UniversityListView(LoginRequiredMixin, ListView):
         if univ_type in University.UnivType.values:
             qs = qs.filter(univ_type=univ_type)
 
-        # All formation filters go in ONE filter() call, so they apply
-        # to the same formation (same program, level, language and fee).
         formation = {}
         program = params.get("program", "")
         if program.isdigit():
