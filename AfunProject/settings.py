@@ -70,7 +70,7 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
-                'django.template.context_processors.request', 'accounts.context_processors.favorites',
+                'django.template.context_processors.request', 'accounts.context_processors.favorites', 'universities.context_processors.compare',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],

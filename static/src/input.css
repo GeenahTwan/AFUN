@@ -5,3 +5,7 @@
 .fav-btn:hover { color: #ef4444; }
 .fav-btn[aria-pressed="true"] { color: #ef4444; }
 .fav-btn[aria-pressed="true"] svg { fill: currentColor; }
+
+.cmp-btn { border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; transition: all 0.15s; }
+.cmp-btn:hover { border-color: #bfdbfe; color: #2563eb; }
+.cmp-btn[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }

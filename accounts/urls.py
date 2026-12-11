@@ -1,6 +1,5 @@
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
-
 from .forms import EmailLoginForm
 from .views import SignUpView, ToggleFavoriteView, FavoritePanelView
 

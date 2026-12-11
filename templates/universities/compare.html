@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}AFUN | Comparaison{% endblock %}
+
+{% block content %}
+<main class="mx-auto max-w-6xl px-4 pb-28 pt-28 md:px-6">
+    <a href="{% url 'university_list' %}" class="text-sm font-semibold text-blue-600 transition hover:text-blue-700">← Retour aux universités</a>
+    <p class="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">Comparaison</p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Comparer des universités</h1>
+    <p class="mt-2 text-slate-600">{{ universities|length }} université{{ universities|length|pluralize }} sélectionnée{{ universities|length|pluralize }} ({{ max_compare }} au maximum).</p>
+
+    {% if universities|length < 2 %}
+    <div class="mt-6 rounded-[26px] border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">
+        Choisissez au moins 2 universités à comparer depuis
+        <a href="{% url 'university_list' %}" class="font-semibold text-blue-600 hover:text-blue-700">la liste des universités</a>.
+    </div>
+    {% else %}
+    <form method="get" class="mt-6 flex flex-wrap items-end gap-4 rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="min-w-[260px] flex-1">
+            <label for="program" class="mb-2 block text-sm font-medium text-slate-700">Comparer pour un programme</label>
+            <select id="program" name="program" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-400">
+                <option value="">Tous les programmes (fourchette de frais)</option>
+                {% for program in programs %}
+                <option value="{{ program.id }}" {% if selected_program == program.id|stringformat:"s" %}selected{% endif %}>{{ program.name }}</option>
+                {% endfor %}
+            </select>
+            <p class="mt-2 text-sm text-slate-500">Choisissez un programme pour voir les frais exacts, la durée et la langue.</p>
+        </div>
+        <button type="submit" class="h-12 rounded-2xl bg-blue-600 px-6 text-sm font-semibold text-white transition hover:bg-blue-700">Appliquer</button>
+    </form>
+
+    <section class="mt-6 overflow-x-auto rounded-[28px] border border-slate-200 bg-white shadow-[0_20px_50px_-30px_rgba(15,23,42,0.35)]">
+        <table class="w-full min-w-[820px] text-left text-sm">
+            <thead>
+                <tr class="[&>*]:border-b [&>*]:border-r [&>*]:border-slate-200 [&>*:last-child]:border-r-0">
+                    <th scope="col" class="w-[22%] bg-slate-50 px-5 py-4 align-bottom text-xs font-semibold uppercase tracking-wider text-slate-600">Critères</th>
+                    {% for u in universities %}
+                    <th scope="col" class="bg-slate-50 px-5 py-4 align-top font-normal">
+                        {% if u.cover_image %}
+                        <img src="{{ u.cover_image.url }}" alt="{{ u.name }}" class="aspect-video w-full rounded-2xl object-cover" />
+                        {% else %}
+                        <div class="aspect-video w-full rounded-2xl bg-slate-200"></div>
+                        {% endif %}
+                        <a href="{% url 'university_detail' u.slug %}" class="mt-3 block text-base font-bold text-slate-900 hover:text-blue-600">{{ u.name }}{% if u.acronym %} ({{ u.acronym }}){% endif %}</a>
+                        <button type="button" data-compare="{{ u.id }}" data-reload class="mt-1 text-sm font-semibold text-slate-500 transition hover:text-red-500">Retirer</button>
+                    </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody class="[&>tr:last-child>*]:border-b-0 [&>tr>*]:border-b [&>tr>*]:border-r [&>tr>*]:border-slate-200 [&>tr>*:last-child]:border-r-0">
+                <tr>
+                    <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Pays et ville</th>
+                    {% for u in universities %}<td class="px-5 py-4 align-top">{{ u.city.name }}, {{ u.city.country.name }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Type</th>
+                    {% for u in universities %}
+                    <td class="px-5 py-4 align-top">
+                        {% if u.univ_type == "PUBLIC" %}
+                        <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold uppercase text-emerald-700">Public</span>
+                        {% else %}
+                        <span class="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold uppercase text-blue-700">Privé</span>
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Fondée en</th>
+                    {% for u in universities %}<td class="px-5 py-4 align-top">{{ u.founded_year }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Accréditation</th>
+                    {% for u in universities %}<td class="px-5 py-4 align-top">{{ u.accreditation|default:"Non renseignée" }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Langues</th>
+                    {% for u in universities %}<td class="px-5 py-4 align-top">{{ u.language_names|join:", "|default:"—" }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Programmes</th>
+                    {% for u in universities %}<td class="px-5 py-4 align-top">{{ u.programs_count }} programme{{ u.programs_count|pluralize }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Frais annuels</th>
+                    {% for u in universities %}
+                    <td class="px-5 py-4 align-top">
+                        {% if has_program %}
+                            {% for f in u.program_formations %}
+                            <p class="{% if not forloop.first %}mt-3{% endif %}">
+                                {{ f.get_level_display }} · {{ f.duration_years }} an{{ f.duration_years|pluralize }} · {{ f.language.name }}<br>
+                                <strong class="text-slate-900">{% if f.annual_fee is not None %}{{ f.annual_fee|floatformat:0 }} {{ u.city.country.currency }}{% else %}Frais non publiés{% endif %}</strong>
+                            </p>
+                            {% empty %}
+                            <span class="text-slate-500">Non proposé</span>
+                            {% endfor %}
+                        {% elif u.fee_min is not None %}
+                            <strong class="text-slate-900">{{ u.fee_min|floatformat:0 }}{% if u.fee_max != u.fee_min %} – {{ u.fee_max|floatformat:0 }}{% endif %} {{ u.city.country.currency }}</strong>
+                        {% else %}
+                            <span class="text-slate-500">Frais non publiés</span>
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Installations</th>
+                    {% for u in universities %}
+                    <td class="px-5 py-4 align-top">{% for i in u.installations.all %}{{ i.name }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="text-slate-500">—</span>{% endfor %}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Site web</th>
+                    {% for u in universities %}<td class="px-5 py-4 align-top"><a href="{{ u.web_site }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-600 hover:text-blue-700">Visiter le site →</a></td>{% endfor %}
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}

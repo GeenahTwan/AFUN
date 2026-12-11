@@ -36,7 +36,9 @@
                     </svg>
                     <span data-fav-label>{% if is_favorite %}Retirer des favoris{% else %}Ajouter aux favoris{% endif %}</span>
                 </button>
-                <button type="button" class="h-12 rounded-2xl bg-blue-600 px-6 text-sm font-semibold text-white transition hover:bg-blue-700">Comparer</button>
+                <button type="button" data-compare="{{ university.id }}" aria-pressed="{% if university.id in compare_ids %}true{% else %}false{% endif %}" class="cmp-btn h-12 rounded-2xl px-6 text-sm font-semibold">
+                    <span data-compare-label>{% if university.id in compare_ids %}Retirer de la comparaison{% else %}Comparer{% endif %}</span>
+                </button>
             </div>
         </div>
     </section>

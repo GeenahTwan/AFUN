@@ -40,6 +40,7 @@ class Installation(models.Model):
     def __str__(self):
         return self.name
 
+
 class University(models.Model):
 
     class UnivType(models.TextChoices):
@@ -80,9 +81,6 @@ class University(models.Model):
 
     def __str__(self):
         return self.name
-
-
-    
 
 
 class Photo(models.Model):

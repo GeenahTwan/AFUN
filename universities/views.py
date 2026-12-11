@@ -1,12 +1,14 @@
 from decimal import Decimal, InvalidOperation
-
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import F, Max, Min, Q
-from django.views.generic import DetailView, ListView
-
+from django.views.generic import DetailView, ListView, TemplateView
 from programs.models import Formation, Language, Program
-
 from .models import Country, University
+from django.db.models import Count, F, Max, Min, Q
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.views import View
+
 
 
 class UniversityListView(LoginRequiredMixin, ListView):
@@ -121,4 +123,71 @@ class UniversityDetailView(LoginRequiredMixin, DetailView):
         context["is_favorite"] = self.request.user.favorites.filter(
             university=self.object
         ).exists()
+        return context
+
+MAX_COMPARE = 3
+
+
+class CompareToggleView(LoginRequiredMixin, View):
+    def post(self, request, university_id):
+        university = get_object_or_404(University, pk=university_id, is_active=True)
+        ids = list(request.session.get("compare_ids", []))
+        if university.pk in ids:
+            ids.remove(university.pk)
+            selected = False
+        elif len(ids) >= MAX_COMPARE:
+            return JsonResponse({"error": "full", "ids": ids, "count": len(ids)}, status=409)
+        else:
+            ids.append(university.pk)
+            selected = True
+        request.session["compare_ids"] = ids
+        return JsonResponse({"selected": selected, "ids": ids, "count": len(ids)})
+
+
+class CompareClearView(LoginRequiredMixin, View):
+    def post(self, request):
+        request.session["compare_ids"] = []
+        return JsonResponse({"ids": [], "count": 0})
+
+
+class CompareView(LoginRequiredMixin, TemplateView):
+    template_name = "universities/compare.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        ids = self.request.session.get("compare_ids", [])
+        qs = (
+            University.objects.filter(pk__in=ids, is_active=True)
+            .select_related("city__country")
+            .prefetch_related("installations", "formations__program", "formations__language")
+            .annotate(
+                fee_min=Min("formations__annual_fee"),
+                fee_max=Max("formations__annual_fee"),
+                programs_count=Count("formations__program", distinct=True),
+            )
+        )
+        by_id = {u.pk: u for u in qs}
+        universities = [by_id[i] for i in ids if i in by_id]
+
+        program_id = self.request.GET.get("program", "")
+        has_program = program_id.isdigit()
+        for u in universities:
+            formations = list(u.formations.all())
+            u.language_names = sorted({f.language.name for f in formations})
+            if has_program:
+                u.program_formations = [
+                    f for f in formations if str(f.program_id) == program_id
+                ]
+
+        context.update(
+            {
+                "universities": universities,
+                "programs": Program.objects.filter(formations__university__in=universities)
+                .distinct()
+                .order_by("name"),
+                "selected_program": program_id,
+                "has_program": has_program,
+                "max_compare": MAX_COMPARE,
+            }
+        )
         return context
