@@ -4,7 +4,7 @@
 
 {% block content %}
 <main class="mx-auto max-w-6xl px-4 pb-16 pt-28 md:px-6">
-    <a href="{% url 'university_list' %}" class="text-sm font-semibold text-blue-600 transition hover:text-blue-700">← Retour aux universités</a>
+    <a href="{% url 'university_list' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:text-blue-700">{% include "icons/arrow_left.html" %} Retour aux universités</a>
 
     <section class="mt-4 overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_20px_50px_-30px_rgba(15,23,42,0.35)]">
         {% if university.cover_image %}
@@ -70,7 +70,9 @@
                         <tbody class="divide-y divide-slate-200">
                             {% for f in formations %}
                             <tr>
-                                <th scope="row" class="px-4 py-3.5 font-semibold text-slate-900">{{ f.program.name }}</th>
+                                <th scope="row" class="px-4 py-3.5 font-semibold text-slate-900">
+                                    <a href="{% url 'program_detail' f.program.slug %}" class="text-blue-600 hover:text-blue-700">{{ f.program.name }}</a>
+                                </th>
                                 <td class="px-4 py-3.5">{{ f.get_level_display }}</td>
                                 <td class="px-4 py-3.5">{{ f.duration_years }} an{{ f.duration_years|pluralize }}</td>
                                 <td class="px-4 py-3.5">{{ f.language.name }}</td>
@@ -114,7 +116,7 @@
                     <div><dt class="text-slate-500">Fondée en</dt><dd class="mt-0.5 font-semibold text-slate-900">{{ university.founded_year }}</dd></div>
                     <div><dt class="text-slate-500">Accréditation</dt><dd class="mt-0.5 font-semibold text-slate-900">{{ university.accreditation|default:"Non renseignée" }}</dd></div>
                     <div><dt class="text-slate-500">Adresse</dt><dd class="mt-0.5 font-semibold text-slate-900">{{ university.address }}</dd></div>
-                    <div><dt class="text-slate-500">Site web</dt><dd class="mt-0.5 font-semibold"><a href="{{ university.web_site }}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700">Visiter le site →</a></dd></div>
+                    <div><dt class="text-slate-500">Site web</dt><dd class="mt-0.5 font-semibold"><a href="{{ university.web_site }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700">Visiter le site {% include "icons/arrow_right.html" %}</a></dd></div>
                 </dl>
             </section>
 
@@ -132,7 +134,7 @@
             <section class="rounded-[28px] border border-blue-200 bg-blue-50 p-6">
                 <h2 class="text-lg font-bold text-slate-900">Bourses d’études</h2>
                 <p class="mt-2 text-sm leading-6 text-slate-600">Découvrez les bourses disponibles pour financer vos études.</p>
-                <p class="mt-3 text-sm font-semibold"><a href="/scholarships/" class="text-blue-600 hover:text-blue-700">Voir les bourses →</a></p>
+                <p class="mt-3 text-sm font-semibold"><a href="/scholarships/" class="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700">Voir les bourses {% include "icons/arrow_right.html" %}</a></p>
             </section>
         </aside>
     </div>

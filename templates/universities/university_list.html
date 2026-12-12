@@ -130,7 +130,7 @@
                             {% if university.fee_min is not None %}
                             Frais : {{ university.fee_min|floatformat:0 }}{% if university.fee_max != university.fee_min %} – {{ university.fee_max|floatformat:0 }}{% endif %} {{ university.city.country.currency }} / an
                             {% else %}
-                            <span class="text-slate-400">Frais non publiés</span>
+                            <span class="text-slate-500">Frais non publiés</span>
                             {% endif %}
                         </p>
 
@@ -147,7 +147,7 @@
                         </button>
 
                         <div class="mt-5 flex items-center justify-between">
-                           <a href="{% url 'university_detail' university.slug %}" class="inline-flex items-center font-semibold text-blue-600">Voir l’université →</a>
+                            <a href="{% url 'university_detail' university.slug %}" class="inline-flex items-center gap-1.5 font-semibold text-blue-600 transition hover:text-blue-700">Voir l’université {% include "icons/arrow_right.html" %}</a>
                             <button type="button" data-favorite="{{ university.id }}" aria-pressed="{% if university.id in favorite_ids %}true{% else %}false{% endif %}" aria-label="Favori" class="fav-btn">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />

@@ -11,6 +11,7 @@ urlpatterns = [
     path("", include("pages.urls")),
     path("", include("accounts.urls")),
     path("universities/", include("universities.urls")),
+    path("programs/", include("programs.urls")),
 ]
 
 if settings.DEBUG:

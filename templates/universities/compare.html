@@ -4,7 +4,7 @@
 
 {% block content %}
 <main class="mx-auto max-w-6xl px-4 pb-28 pt-28 md:px-6">
-    <a href="{% url 'university_list' %}" class="text-sm font-semibold text-blue-600 transition hover:text-blue-700">← Retour aux universités</a>
+    <a href="{% url 'university_list' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:text-blue-700">{% include "icons/arrow_left.html" %} Retour aux universités</a>
     <p class="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">Comparaison</p>
     <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Comparer des universités</h1>
     <p class="mt-2 text-slate-600">{{ universities|length }} université{{ universities|length|pluralize }} sélectionnée{{ universities|length|pluralize }} ({{ max_compare }} au maximum).</p>
@@ -109,7 +109,7 @@
                 </tr>
                 <tr>
                     <th scope="row" class="bg-slate-50 px-5 py-4 align-top font-medium text-slate-500">Site web</th>
-                    {% for u in universities %}<td class="px-5 py-4 align-top"><a href="{{ u.web_site }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-600 hover:text-blue-700">Visiter le site →</a></td>{% endfor %}
+                    {% for u in universities %}<td class="px-5 py-4 align-top"><a href="{{ u.web_site }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-blue-600 hover:text-blue-700">Visiter le site {% include "icons/arrow_right.html" %}</a></td>{% endfor %}
                 </tr>
             </tbody>
         </table>
